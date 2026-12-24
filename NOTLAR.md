@@ -9,8 +9,10 @@
 - Son onarım: `rr(a,b,rnd)` yerine `rr(a,b,rnd())` (fx/ships/humans),
   `placed(sphere(...), ..., 1)` dönüş argümanı `[0,0,0], 1` oldu; sol ekran
   duvarı 3.6×1.8 m, x -7.85..-4.25 (portal direği -4.16..-3.60 ile çakışmaz);
-  NH-12 metni iki ayrı satır (84/78 px, 206/292 y); 32.6/33.6 kamera hedefi
-  x=-6.05, y=50.6, fov 44/52; favicon gömülü, console.error yakalanır.
+  NH-12 metni iki ayrı satır (84/78 px, 206/292 y; panel 128..328, ayırıcı 324);
+  bezel 3.66×1.94, trim ±1.80, sol bay kutusu 5.8 m (-10..-4.2); 32.6/33.6
+  kamera hedefi x=-6.05, y=50.6, fov 44/52; favicon gömülü, console.error ve
+  console.warn yakalanır; gölge tipi PCFShadowMap.
 - Holo uçuş tabelaları kalın satırlarla yeniden çizildi; arka plaka konumu
   yönüne göre düzeltildi (ry=-π/2 plakalar +x arkasında).
 - Sürükle-bakış: yalnız gerçek işaretçi olayında `setPointerCapture` çağrılır;

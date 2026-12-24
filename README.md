@@ -2,7 +2,7 @@
 
 Saf kod (Three.js r187, tek paket) ile kurulmuş etkileşimli uzay limanı sahnesi:
 aşamalı keşif açılışı (tel çerçeve → kil → gri → tam renk) ve 62 saniyelik
-kesintisiz tek çekim sinematik uçuş.
+kesintisiz tek çekim sinematik uçuş (64 sn).
 
 ## Açılış
 `index.html` dosyasını tarayıcıda açın (sunucu gerekmez, tüm kod `dist/app.js` içinde).
@@ -48,6 +48,11 @@ kesintisiz tek çekim sinematik uçuş.
 - `traffic.js` — mekikler, maglev, araçlar, yürüyen insanlar (InstancedMesh)
 - `fx.js` — buhar, kıvılcım, ışık şeridi, kule ışıkları
 - `anim.js` — ortak saat ve hareket eğrileri
+- `controlroom.js` — kontrol salonu, NH-12/HORIZON ekran duvarı, portal çerçevesi
+- `camera.js` — tek çekim kamera anahtar kareleri
+- `terrace.js` — teras, kule blokları, köprü, hangar ve oturan misafirler
+- `humans.js` — insan geometrisi (otur/ayakta/eğik pozlar)
+- `hud.js` — başlık, bölüm şeridi ve ilerleme göstergesi
 
 ## Derleme
 `bun build src/main.js --outfile dist/app.js --format iife --target browser --minify`

@@ -263,7 +263,7 @@ export function kurControlRoom(parent, T, MAT) {
   // left display wall (NH-12 + HORIZON) sits at x -7.85..-4.25 inside the room,
   // clear of the portal post at x -4.16..-3.60; right bay x 3.6..8 carries
   // status/telemetry; centre opening x -3.6..3.6 stays fully clear.
-  b.box(6.4, 12.6, 0.7, MAT.hullDeep, [-6.8, 51.2, Z_PART], [0, 0, 0], 0.04);
+  b.box(5.8, 12.6, 0.7, MAT.hullDeep, [-7.1, 51.2, Z_PART], [0, 0, 0], 0.04);
   b.box(4.4, 12.6, 0.7, MAT.hullDeep, [5.8, 51.2, Z_PART], [0, 0, 0], 0.04);
   b.box(7.2, 2.5, 0.7, MAT.armorBlue, [0, 56.25, Z_PART], [0, 0, 0], 0.06);
   // portal frame around the central gap at the partition (frame faces +z)
@@ -279,8 +279,8 @@ export function kurControlRoom(parent, T, MAT) {
   // --- left display wall: NH-12 (lower) + HORIZON (upper) ---
   // 3.6 m wide wall centred at x=-6.05 spans [-7.85,-4.25]: inside the room
   // and fully clear of the portal post at x[-4.16,-3.60]. Bezels stay behind it.
-  b.box(3.74, 1.94, 0.2, MAT.darkSteel, [-6.05, 48.9, Z_PART + 0.45], [0, 0, 0], 0.06);
-  b.box(3.74, 1.94, 0.2, MAT.darkSteel, [-6.05, 52.3, Z_PART + 0.45], [0, 0, 0], 0.06);
+  b.box(3.66, 1.94, 0.2, MAT.darkSteel, [-6.05, 48.9, Z_PART + 0.45], [0, 0, 0], 0.06);
+  b.box(3.66, 1.94, 0.2, MAT.darkSteel, [-6.05, 52.3, Z_PART + 0.45], [0, 0, 0], 0.06);
   // NH-12 is a 1024x512 (2:1) screen
   const nhGeo = new THREE.PlaneGeometry(3.6, 1.8);
   const nh = new THREE.Mesh(nhGeo, MAT.screenNH12);
@@ -295,8 +295,8 @@ export function kurControlRoom(parent, T, MAT) {
   group.add(hor);
   // screen bezel trim / light rails
   for (const sx of [-1, 1]) {
-    b.box(0.1, 1.9, 0.14, MAT.whiteGlow, [-6.05 + sx * 1.83, 48.9, Z_PART + 0.66]);
-    b.box(0.1, 1.9, 0.14, MAT.cyanSoft, [-6.05 + sx * 1.83, 52.3, Z_PART + 0.66]);
+    b.box(0.1, 1.9, 0.14, MAT.whiteGlow, [-6.05 + sx * 1.80, 48.9, Z_PART + 0.66]);
+    b.box(0.1, 1.9, 0.14, MAT.cyanSoft, [-6.05 + sx * 1.80, 52.3, Z_PART + 0.66]);
   }
   for (const sy of [-1, 1]) {
     b.box(3.6, 0.09, 0.14, MAT.whiteGlow, [-6.05, 48.9 + sy * 0.95, Z_PART + 0.66]);
