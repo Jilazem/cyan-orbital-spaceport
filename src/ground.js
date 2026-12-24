@@ -149,7 +149,7 @@ function buildDeck() {
   plaza.receiveShadow = true;
   root.add(plaza);
   // Plaza çevre siyan halkası + iç halka.
-  b.geo(torus(62, 0.9, 8, 64), MAT.neon, [0, 0.35, 0], [Math.PI / 2, 0, 0]);
+  b.torus(62, 0.9, 8, 64), MAT.neon, [0, 0.35, 0], [Math.PI / 2, 0, 0]);
   b.geo(torus(40, 0.6, 6, 48), MAT.neonSoft, [0, 0.3, 0], [Math.PI / 2, 0, 0]);
   // Radyal döşeme şeritleri (12 adet) + kehribar vurgu.
   for (let i = 0; i < 12; i++) {
@@ -494,7 +494,7 @@ function buildJetBridges() {
     cool.push({ p: [xc, 5.6, z + 6.1], r: [0, 0, 0], s: [len, 7.6, 1] });
     cool.push({ p: [xc, 5.6, z - 6.1], r: [0, Math.PI, 0], s: [len, 7.6, 1] });
     const roof = plane(len, 12, 1, 1);
-    roof.applyMatrix4(mat4([xc, 9.5, z], [-Math.PI / 2, 0, 0], 1));
+    roof.applyMatrix4(mat4([xc, 9.5, z], [-Math.PI / 2, 0, 0], 1);
     b.add(roof, MAT.glassThin);
     // Kafes kaburgalar (her 6 m).
     for (let k = 0; k <= 6; k++) {

@@ -46,7 +46,7 @@ function geodesicDome(r, mat, frameMat, p, warmList) {
     }
   }
   // Zemin halkası + giriş kemeri.
-  b.geo(torus(r * 0.98, 0.6, 6, 40), MAT.neonSoft, [0, 0, 0], [Math.PI / 2, 0, 0]);
+  b.torus(r * 0.98, 0.6, 6, 40), MAT.neonSoft, [0, 0, 0], [Math.PI / 2, 0, 0]);
   build(b, g, false);
   // İç sıcak ışık noktaları (küre iç yüzeyinde).
   for (let k = 0; k < 10; k++) {
@@ -71,7 +71,7 @@ function containerStack(parent, x, y, z, nx, ny, nz, seed) {
   }
   const geo = bevel(8, 4.4, 3.2, 0.32);
   for (let i = 0; i < 4; i++) {
-    if (lists[i].length) parent.add(instanced(geo, mats[i], lists[i], { shadow: true, receive: true }));
+    if (lists[i].length) parent.add(instanced(geo, mats[i], lists[i], { shadow: true, receive: true });
   }
 }
 
@@ -557,7 +557,7 @@ function southSector() {
     const sg = new THREE.Group();
     sg.position.set(nx, ringY, nz);
     const sb = new Batch();
-    sb.geo(torus(R, 2.6, 8, 96), MAT.steel, [0, 0, 0], [Math.PI / 2, 0, 0]);
+    sb.torus(R, 2.6, 8, 96), MAT.steel, [0, 0, 0], [Math.PI / 2, 0, 0]);
     sb.geo(torus(R, 1.2, 6, 96), MAT.neonSoft, [0, 0.2, 0], [Math.PI / 2, 0, 0]);
     if (r % 2 === 0) sb.geo(torus(R - 1.4, 0.9, 6, 96), MAT.neon, [0, -0.6, 0], [Math.PI / 2, 0, 0]);
     build(sb, sg);
@@ -567,7 +567,7 @@ function southSector() {
       const a = k / 24 * TAU;
       nodes.push({ p: [Math.cos(a) * R, 0.8, Math.sin(a) * R], r: [0, 0, 0], s: [1.8, 1.8, 1.8] });
     }
-    sg.add(instanced(new THREE.OctahedronGeometry(1, 0), r % 2 === 0 ? MAT.amber : MAT.neon, nodes));
+    sg.add(instanced(new THREE.OctahedronGeometry(1, 0), r % 2 === 0 ? MAT.amber : MAT.neon, nodes);
     // Halka üstü küçük bobin kutuları.
     for (let k = 0; k < 12; k++) {
       const a = k / 12 * TAU + 0.26;
@@ -669,7 +669,7 @@ function swSector() {
   const fx = -470, fz = 380;
   b.box(50, 4, 50, MAT.concrete, [fx, 2, fz], [0, 0, 0], 2);
   // Tokamak: yatay torus (dönme x = PI/2), R = 28, r = 11, y = 17.
-  b.geo(torus(28, 11, 20, 48), MAT.ceramic, [fx, 17, fz], [Math.PI / 2, 0, 0]);
+  b.torus(28, 11, 20, 48), MAT.ceramic, [fx, 17, fz], [Math.PI / 2, 0, 0]);
   b.geo(torus(28, 12.4, 16, 48), MAT.hullDark, [fx, 14, fz], [Math.PI / 2, 0, 0]);
   b.geo(torus(19, 2.2, 8, 40), MAT.neon, [fx, 17, fz], [Math.PI / 2, 0, 0]);
   b.cyl(7.6, 7.6, 30, MAT.ceramicDim, [fx, 15, fz], [0, 0, 0], 24);
@@ -693,7 +693,7 @@ function swSector() {
     b.torus(19.4, 1.0, MAT.hullDark, [cx, 1.2, cz], [Math.PI / 2, 0, 0], 6, 36);
     b.torus(11.2, 0.8, MAT.neonSoft, [cx, ch + 0.6, cz], [Math.PI / 2, 0, 0], 6, 36);
     b.torus(15.0, 0.6, MAT.amber, [cx, ch * 0.55, cz], [Math.PI / 2, 0, 0], 6, 36);
-    g.add(addLouver(b, MAT.hullDark, MAT.steel, 12, 6, 4, 6, [cx + 12, ch * 0.35, cz], [0, 0, 0], 0.5));
+    g.add(addLouver(b, MAT.hullDark, MAT.steel, 12, 6, 4, 6, [cx + 12, ch * 0.35, cz], [0, 0, 0], 0.5);
     g.add(addLouver(b, MAT.hullDark, MAT.steel, 12, 6, 4, 6, [cx - 12, ch * 0.35, cz], [0, Math.PI, 0], 0.5));
     // Fan: 4 kanat (döner).
     const fan = new THREE.Group();
