@@ -14,13 +14,13 @@ function partGeos() {
     // upper arm, slightly out from shoulder
     arms.push(placed(capsule(0.072, 0.44, 8), [sx * 0.30, 1.18, 0.02], [0, 0, -sx * 0.10], 1));
     arms.push(placed(capsule(0.062, 0.34, 8), [sx * 0.35, 0.82, 0.12], [0.35, 0, -sx * 0.24], 1));
-    skin.push(placed(sphere(0.055, 10, 8), [sx * 0.36, 0.64, 0.20], 1));
+    skin.push(placed(sphere(0.055, 10, 8), [sx * 0.36, 0.64, 0.20], [0, 0, 0], 1));
   }
   torso.push(placed(capsule(0.185, 0.48, 12), [0, 1.16, 0], [0, 0, 0], [1.05, 1, 0.86]));
   torso.push(placed(capsule(0.155, 0.34, 12), [0, 1.40, 0], [0, 0, Math.PI / 2], [1, 1, 0.9]));
   torso.push(placed(box(0.36, 0.20, 0.20), [0, 0.92, 0.02], [0, 0, 0], 1));
   // head + hood
-  skin.push(placed(sphere(0.122, 14, 10), [0, 1.67, 0.028], 1));
+  skin.push(placed(sphere(0.122, 14, 10), [0, 1.67, 0.028], [0, 0, 0], 1));
   hood.push(placed(capsule(0.158, 0.10, 12), [0, 1.715, -0.035], [0, 0, 0], [1, 1, 0.92]));
   hood.push(placed(sphere(0.164, 12, 8), [0, 1.70, -0.05], [0, 0, 0], [0.92, 0.94, 0.7]));
   // dark visor band across the eyes
@@ -45,11 +45,11 @@ function poseGeos(pose) {
       legs.push(placed(box(0.16, 0.09, 0.27), [sx * 0.13, 0.045, 0.58], [0, 0, 0], 1));
       arms.push(placed(capsule(0.07, 0.36, 8), [sx * 0.27, 0.94, 0.12], [0.85, 0, -sx * 0.16], 1));
       arms.push(placed(capsule(0.06, 0.30, 8), [sx * 0.30, 0.80, 0.30], [1.15, 0, -sx * 0.1], 1));
-      skin.push(placed(sphere(0.052, 10, 8), [sx * 0.30, 0.70, 0.46], 1));
+      skin.push(placed(sphere(0.052, 10, 8), [sx * 0.30, 0.70, 0.46], [0, 0, 0], 1));
     }
     torso.push(placed(capsule(0.18, 0.43, 12), [0, 0.85, 0.05], [-0.12, 0, 0], [1.05, 1, 0.86]));
     torso.push(placed(capsule(0.15, 0.32, 12), [0, 1.04, 0.03], [-0.12, 0, Math.PI / 2], [1, 1, 0.9]));
-    skin.push(placed(sphere(0.12, 14, 10), [0, 1.31, 0.02], 1));
+    skin.push(placed(sphere(0.12, 14, 10), [0, 1.31, 0.02], [0, 0, 0], 1));
     hood.push(placed(capsule(0.156, 0.10, 12), [0, 1.355, -0.04], [-0.1, 0, 0], [1, 1, 0.92]));
     hood.push(placed(sphere(0.162, 12, 8), [0, 1.34, -0.055], [-0.1, 0, 0], [0.92, 0.94, 0.7]));
     visor.push(placed(box(0.19, 0.042, 0.035), [0, 1.32, 0.125], [0.02, 0, 0], 1));
@@ -66,9 +66,9 @@ function poseGeos(pose) {
   for (const sx of [-1, 1]) {
     arms.push(placed(capsule(0.07, 0.40, 8), [sx * 0.31, 1.12, 0.26], [0.85, 0, -sx * 0.14], 1));
     arms.push(placed(capsule(0.06, 0.33, 8), [sx * 0.33, 0.94, 0.55], [1.2, 0, -sx * 0.1], 1));
-    skin.push(placed(sphere(0.052, 10, 8), [sx * 0.33, 0.85, 0.70], 1));
+    skin.push(placed(sphere(0.052, 10, 8), [sx * 0.33, 0.85, 0.70], [0, 0, 0], 1));
   }
-  skin.push(placed(sphere(0.122, 14, 10), [0, 1.555, 0.29], 1));
+  skin.push(placed(sphere(0.122, 14, 10), [0, 1.555, 0.29], [0, 0, 0], 1));
   hood.push(placed(capsule(0.158, 0.10, 12), [0, 1.60, 0.235], [0.14, 0, 0], [1, 1, 0.92]));
   hood.push(placed(sphere(0.164, 12, 8), [0, 1.585, 0.22], [0, 0, 0], [0.92, 0.94, 0.7]));
   visor.push(placed(box(0.20, 0.045, 0.035), [0, 1.555, 0.405], [0.16, 0, 0], 1));
@@ -187,19 +187,19 @@ export function buildCrowd(parent, MAT) {
   // clusters near hall entrances and ramps
   for (let i = 0; i < 18; i++) {
     const side = i % 2 ? 1 : -1;
-    specs.push({ p: [side * rr(31, 44, rnd()), 0.5, rr(-130, 80, rnd())], rot: rr(0, 6.28, rnd), pose: 'stand', scale: rr(0.9, 1.05, rnd()) });
+    specs.push({ p: [side * rr(31, 44, rnd()), 0.5, rr(-130, 80, rnd())], rot: rr(0, 6.28, rnd()), pose: 'stand', scale: rr(0.9, 1.05, rnd()) });
   }
   // terminal stairs / gantry landings
   for (let i = 0; i < 12; i++) {
-    specs.push({ p: [rr(-120, 120, rnd()), rr(0.6, 25, rnd) * 0, rr(-300, -110, rnd())], rot: rr(0, 6.28, rnd), pose: 'stand', scale: rr(0.9, 1.05, rnd()) });
+    specs.push({ p: [rr(-120, 120, rnd()), rr(0.6, 25, rnd()) * 0, rr(-300, -110, rnd())], rot: rr(0, 6.28, rnd()), pose: 'stand', scale: rr(0.9, 1.05, rnd()) });
   }
   // hangar staff (elevated? ground floor of east hangars)
   for (let i = 0; i < 10; i++) {
-    specs.push({ p: [rr(190, 250, rnd()), 0.5, rr(-120, 40, rnd())], rot: rr(0, 6.28, rnd), pose: rnd() < 0.35 ? 'lean' : 'stand', scale: rr(0.9, 1.06, rnd()) });
+    specs.push({ p: [rr(190, 250, rnd()), 0.5, rr(-120, 40, rnd())], rot: rr(0, 6.28, rnd()), pose: rnd() < 0.35 ? 'lean' : 'stand', scale: rr(0.9, 1.06, rnd()) });
   }
   // west tank farm workers
   for (let i = 0; i < 10; i++) {
-    specs.push({ p: [rr(-320, -240, rnd()), 0.5, rr(-90, 60, rnd())], rot: rr(0, 6.28, rnd), pose: 'stand', scale: rr(0.9, 1.06, rnd()) });
+    specs.push({ p: [rr(-320, -240, rnd()), 0.5, rr(-90, 60, rnd())], rot: rr(0, 6.28, rnd()), pose: 'stand', scale: rr(0.9, 1.06, rnd()) });
   }
   return placePeople(parent, MAT, specs, { name: 'apronCrowd', seed: 19 });
 }

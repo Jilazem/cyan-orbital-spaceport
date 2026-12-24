@@ -1,12 +1,16 @@
 # NOTLAR — Cyan Orbital Spaceport
 
 - Açılış dosyası: `index.html` (tek paket `dist/app.js`, Three.js r187 gömülü).
-  Sunucu gerekmez; `file://` ile açıldı, konsol hatası 0.
-- Denetim: 1280×720 kareler `KANIT/` altında (t=0 tel çerçeve, t=4.5 kil,
-  t=13.4 gri, t=18/22 pist, t=29.4 konsorsiyum, t=33.6 jet köprüsü,
-  t=37/43.4 dönüş, t=46 kule geçişi, t=61 son overlook, sürükle-bakış karesi).
-- Bloom: güç 0.20, yarıçap 0.30, eşik 1.70; neon şerit 2.6, yumuşak şerit 1.6,
+  HTTP ile açıldı; `window.__errs` (console.error dahil) boş, NaN geometri 0.
+- Denetim: 1280×720 kareler `KANIT/v11_*.png` (t=0, 4.5, 13.4, 22, 29.4,
+  33.6 kontrol salonu, 37.0/37.6 teras, 43.4, 46, 61; HUD kare çekiminde gizli).
+- Bloom: güç 0.17, yarıçap 0.36, eşik 1.55; neon şerit 2.6, yumuşak şerit 1.6,
   sıcak pencere 2.2 — beyaz yıkanma azaltıldı.
+- Son onarım: `rr(a,b,rnd)` yerine `rr(a,b,rnd())` (fx/ships/humans),
+  `placed(sphere(...), ..., 1)` dönüş argümanı `[0,0,0], 1` oldu; sol ekran
+  duvarı 3.6×1.8 m, x -7.85..-4.25 (portal direği -4.16..-3.60 ile çakışmaz);
+  NH-12 metni iki ayrı satır (84/78 px, 206/292 y); 32.6/33.6 kamera hedefi
+  x=-6.05, y=50.6, fov 44/52; favicon gömülü, console.error yakalanır.
 - Holo uçuş tabelaları kalın satırlarla yeniden çizildi; arka plaka konumu
   yönüne göre düzeltildi (ry=-π/2 plakalar +x arkasında).
 - Sürükle-bakış: yalnız gerçek işaretçi olayında `setPointerCapture` çağrılır;

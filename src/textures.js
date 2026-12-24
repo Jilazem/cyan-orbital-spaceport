@@ -296,10 +296,10 @@ export function texDisplay(kind) {
     fitText(g, 'ORBITAL OPERATIONS  ·  DEPARTURE CONTROL', 64, 78, 860, 32, 600, ice);
     g.fillStyle = amber; g.fillRect(64, 100, 940, 4);
     // main legible line, very high contrast
-    g.fillStyle = 'rgba(2,12,20,0.4)'; g.fillRect(40, 144, W - 80, 168);
-    fitText(g, 'NH-12', W / 2, 192, 440, 126, 800, ice, 'center');
-    fitText(g, '09:15   TS-31', W / 2, 262, 780, 126, 800, ice, 'center');
-    g.fillStyle = cyan; g.fillRect(60, 300, 904, 4);
+    g.fillStyle = 'rgba(2,12,20,0.4)'; g.fillRect(40, 128, W - 80, 188);
+    fitText(g, 'NH-12', W / 2, 206, 460, 84, 800, ice, 'center');
+    fitText(g, '09:15   TS-31', W / 2, 292, 780, 78, 800, ice, 'center');
+    g.fillStyle = cyan; g.fillRect(60, 302, 904, 4);
     // data rows left
     const rows = ['GATE 04  ·  LOCKED', 'VECTOR  HORIZON', 'WINDOW  09:15 → 09:42', 'STATUS  NOMINAL'];
     rows.forEach((t, i) => fitText(g, t, 74, 346 + i * 38, 470, 28, 500, i === 2 ? amber : cyan));

@@ -107,8 +107,8 @@ export function kurShips(parent, T, MAT) {
   // yawed toward the apron lane with a small deterministic offset.
   for (let i = 0; i < PADS.length; i++) {
     const [px, pz, warm] = PADS[i];
-    const yaw = (i % 2 === 0 ? 0.12 : Math.PI - 0.1) + rr(-0.28, 0.28, rnd);
-    skiff(px + rr(-1.6, 1.6, rnd), 0.18, pz + rr(-1.4, 1.4, rnd), yaw, warm === 'amber', 1.0);
+    const yaw = (i % 2 === 0 ? 0.12 : Math.PI - 0.1) + rr(-0.28, 0.28, rnd());
+    skiff(px + rr(-1.6, 1.6, rnd()), 0.18, pz + rr(-1.4, 1.4, rnd()), yaw, warm === 'amber', 1.0);
   }
 
   // Six apron skiffs parked along the open apron shoulders between pads and hangars.

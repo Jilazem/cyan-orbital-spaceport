@@ -260,7 +260,8 @@ export function kurControlRoom(parent, T, MAT) {
   }
 
   // ================================================================ rear partition z=-1012
-  // left bay x -10..-3.6 carries NH-12 and HORIZON; right bay x 3.6..8 carries
+  // left display wall (NH-12 + HORIZON) sits at x -7.85..-4.25 inside the room,
+  // clear of the portal post at x -4.16..-3.60; right bay x 3.6..8 carries
   // status/telemetry; centre opening x -3.6..3.6 stays fully clear.
   b.box(6.4, 12.6, 0.7, MAT.hullDeep, [-6.8, 51.2, Z_PART], [0, 0, 0], 0.04);
   b.box(4.4, 12.6, 0.7, MAT.hullDeep, [5.8, 51.2, Z_PART], [0, 0, 0], 0.04);
@@ -276,45 +277,46 @@ export function kurControlRoom(parent, T, MAT) {
   b.box(7.0, 0.08, 0.15, MAT.cyanGlow, [0, 54.5, Z_PART + 0.72]);
 
   // --- left display wall: NH-12 (lower) + HORIZON (upper) ---
-  // bezel plates sit just in front of the partition face
-  b.box(4.54, 2.34, 0.2, MAT.darkSteel, [-5.75, 48.9, Z_PART + 0.45], [0, 0, 0], 0.06);
-  b.box(4.54, 2.34, 0.2, MAT.darkSteel, [-5.75, 52.3, Z_PART + 0.45], [0, 0, 0], 0.06);
+  // 3.6 m wide wall centred at x=-6.05 spans [-7.85,-4.25]: inside the room
+  // and fully clear of the portal post at x[-4.16,-3.60]. Bezels stay behind it.
+  b.box(3.74, 1.94, 0.2, MAT.darkSteel, [-6.05, 48.9, Z_PART + 0.45], [0, 0, 0], 0.06);
+  b.box(3.74, 1.94, 0.2, MAT.darkSteel, [-6.05, 52.3, Z_PART + 0.45], [0, 0, 0], 0.06);
   // NH-12 is a 1024x512 (2:1) screen
-  const nhGeo = new THREE.PlaneGeometry(4.4, 2.2);
+  const nhGeo = new THREE.PlaneGeometry(3.6, 1.8);
   const nh = new THREE.Mesh(nhGeo, MAT.screenNH12);
-  nh.position.set(-5.75, 48.9, Z_PART + 0.62);
+  nh.position.set(-6.05, 48.9, Z_PART + 0.62);
   nh.name = 'screenNH12';
   group.add(nh);
   // HORIZON is a 1024x512 (2:1) screen
-  const horGeo = new THREE.PlaneGeometry(4.4, 2.2);
+  const horGeo = new THREE.PlaneGeometry(3.6, 1.8);
   const hor = new THREE.Mesh(horGeo, MAT.screenHorizon);
-  hor.position.set(-5.75, 52.3, Z_PART + 0.62);
+  hor.position.set(-6.05, 52.3, Z_PART + 0.62);
   hor.name = 'screenHorizon';
   group.add(hor);
   // screen bezel trim / light rails
   for (const sx of [-1, 1]) {
-    b.box(0.1, 2.3, 0.14, MAT.whiteGlow, [-5.75 + sx * 2.27, 48.9, Z_PART + 0.66]);
-    b.box(0.1, 2.3, 0.14, MAT.cyanSoft, [-5.75 + sx * 2.27, 52.3, Z_PART + 0.66]);
+    b.box(0.1, 1.9, 0.14, MAT.whiteGlow, [-6.05 + sx * 1.83, 48.9, Z_PART + 0.66]);
+    b.box(0.1, 1.9, 0.14, MAT.cyanSoft, [-6.05 + sx * 1.83, 52.3, Z_PART + 0.66]);
   }
   for (const sy of [-1, 1]) {
-    b.box(4.4, 0.09, 0.14, MAT.whiteGlow, [-5.75, 48.9 + sy * 1.16, Z_PART + 0.66]);
-    b.box(4.4, 0.08, 0.14, MAT.cyanGlow, [-5.75, 52.3 + sy * 1.16, Z_PART + 0.66]);
+    b.box(3.6, 0.09, 0.14, MAT.whiteGlow, [-6.05, 48.9 + sy * 0.95, Z_PART + 0.66]);
+    b.box(3.6, 0.08, 0.14, MAT.cyanGlow, [-6.05, 52.3 + sy * 0.95, Z_PART + 0.66]);
   }
   // divider bar between the two displays + wall header strips above them
-  b.box(4.4, 0.13, 0.18, MAT.cyanGlow, [-5.75, 50.6, Z_PART + 0.52]);
-  b.box(4.4, 0.4, 0.14, MAT.steelBright, [-5.75, 54.55, Z_PART + 0.52], [0, 0, 0], 0.04);
-  b.box(4.4, 0.12, 0.16, MAT.whiteGlow, [-5.75, 54.34, Z_PART + 0.52]);
+  b.box(3.6, 0.13, 0.18, MAT.cyanGlow, [-6.05, 50.6, Z_PART + 0.52]);
+  b.box(3.6, 0.4, 0.14, MAT.steelBright, [-6.05, 54.55, Z_PART + 0.52], [0, 0, 0], 0.04);
+  b.box(3.6, 0.12, 0.16, MAT.whiteGlow, [-6.05, 54.34, Z_PART + 0.52]);
   // side vent stacks flanking the display bay
   for (const sx of [-1, 1]) {
-    const vx = -5.75 + sx * 2.0;
+    const vx = -6.05 + sx * 1.62;
     for (let k = 0; k < 4; k++) {
       b.box(0.42, 0.1, 0.16, MAT.steel, [vx, 46.0 + k * 0.32, Z_PART + 0.5], [0, 0, 0], 0.02);
       b.box(0.42, 0.1, 0.16, MAT.steel, [vx, 55.1 + k * 0.32, Z_PART + 0.5], [0, 0, 0], 0.02);
     }
   }
   // small warm beacons on the outer jambs of the display bay
-  b.box(0.22, 0.6, 0.24, MAT.warmGlow, [-9.25, 50.8, Z_PART + 0.52], [0, 0, 0], 0.05);
-  b.box(0.22, 0.6, 0.24, MAT.warmGlow, [-4.2, 50.8, Z_PART + 0.52], [0, 0, 0], 0.05);
+  b.box(0.22, 0.6, 0.24, MAT.warmGlow, [-7.88, 50.8, Z_PART + 0.52], [0, 0, 0], 0.05);
+  b.box(0.22, 0.6, 0.24, MAT.warmGlow, [-4.30, 50.8, Z_PART + 0.52], [0, 0, 0], 0.05);
 
   // --- right display bay: STATUS (lower) + TELEMETRY (upper) ---
   b.box(3.94, 2.0, 0.2, MAT.darkSteel, [5.8, 48.9, Z_PART + 0.45], [0, 0, 0], 0.05);

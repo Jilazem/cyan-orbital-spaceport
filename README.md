@@ -54,4 +54,5 @@ kesintisiz tek çekim sinematik uçuş.
 (Three.js r187 yerel `vendor/node_modules/three` içinden paketlenir.)
 
 ## Kanıt
-`KANIT/` altında son sürüm kareleri ve sıfır konsol hatası kaydı tutulur.
+`KANIT/v11_*.png` son sürüm kareleri; ölçümler `KANIT/olcumler.md` içinde
+(konsol hatası 0, NaN geometri 0, ekran sınırları, görsel puanlar).

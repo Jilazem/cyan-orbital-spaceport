@@ -46,15 +46,15 @@ function makePuffMesh(T, color, count, sources, rnd) {
     const z = s.z + Math.sin(ang) * rad;
     const y = s.y + rnd() * s.h;
     pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z;
-    size[i] = rr(28, 96, rnd) * (s.size || 1);
-    alpha[i] = rr(0.16, 0.46, rnd);
+    size[i] = rr(28, 96, rnd()) * (s.size || 1);
+    alpha[i] = rr(0.16, 0.46, rnd());
     data.push({
       bx: x, by: y, bz: z,
       vx: s.dx + (rnd() - 0.5) * s.spread,
-      vy: s.dy * rr(0.7, 1.35, rnd),
+      vy: s.dy * rr(0.7, 1.35, rnd()),
       vz: s.dz + (rnd() - 0.5) * s.spread,
-      life: rr(0.0, 1.0, rnd),
-      period: rr(s.period * 0.7, s.period * 1.3, rnd),
+      life: rr(0.0, 1.0, rnd()),
+      period: rr(s.period * 0.7, s.period * 1.3, rnd()),
       baseAlpha: alpha[i],
       size0: size[i]
     });
@@ -145,7 +145,7 @@ export function buildFX(parent, T, MAT) {
   for (let i = 0; i < beadCount; i++) {
     const li = i % lanes.length;
     const lane = lanes[li];
-    beadData.push({ lane, phase: rnd(), speedMul: rr(0.8, 1.2, rnd) });
+    beadData.push({ lane, phase: rnd(), speedMul: rr(0.8, 1.2, rnd()) });
     col.setHex(i % 3 === 0 ? 0x78e8ff : i % 3 === 1 ? 0xb8f4ff : 0xf0c873).multiplyScalar(2.0);
     beads.setColorAt(i, col);
   }
@@ -160,7 +160,7 @@ export function buildFX(parent, T, MAT) {
     [36, 154, -182], [-36, 148, -182], [180, 56, 118], [-180, 48, 118], [0, 72, 372], [0, 72, -102],
     [420, 120, -310], [-420, 110, -310]
   ];
-  for (const b of beaconConfig) beaconPts.push({ x: b[0], y: b[1], z: b[2], phase: rnd() * 6.28, rate: rr(1.6, 2.8, rnd), col: rnd() < 0.3 ? 0xff9a5c : 0x7fe9ff });
+  for (const b of beaconConfig) beaconPts.push({ x: b[0], y: b[1], z: b[2], phase: rnd() * 6.28, rate: rr(1.6, 2.8, rnd()), col: rnd() < 0.3 ? 0xff9a5c : 0x7fe9ff });
   const bGeo = new THREE.BufferGeometry();
   const bPos = new Float32Array(beaconPts.length * 3);
   const bCol = new Float32Array(beaconPts.length * 3);
@@ -236,7 +236,7 @@ export function buildFX(parent, T, MAT) {
   const sparkData = [];
   for (let i = 0; i < sparkN; i++) {
     const c = sparkCenters[i % sparkCenters.length];
-    sparkData.push({ cx: c[0], cy: c[1], cz: c[2], phase: rnd(), period: rr(1.4, 4.2, rnd), ax: rnd() * Math.PI * 2, ay: rr(0.4, 2.0, rnd), ar: rr(0.6, 3.2, rnd) });
+    sparkData.push({ cx: c[0], cy: c[1], cz: c[2], phase: rnd(), period: rr(1.4, 4.2, rnd()), ax: rnd() * Math.PI * 2, ay: rr(0.4, 2.0, rnd()), ar: rr(0.6, 3.2, rnd()) });
     sparkPos[i * 3] = c[0]; sparkPos[i * 3 + 1] = c[1]; sparkPos[i * 3 + 2] = c[2];
     sparkCol[i * 3] = 1.0; sparkCol[i * 3 + 1] = 0.7 + rnd() * 0.15; sparkCol[i * 3 + 2] = 0.38;
   }
