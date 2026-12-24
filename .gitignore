@@ -1,0 +1,7 @@
+node_modules/
+vendor/
+KANIT/
+kareler/
+arac/
+*.zip
+.DS_Store
